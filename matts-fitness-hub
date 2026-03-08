@@ -1,0 +1,190 @@
+matts-fitness-hub
+│
+├── package.json
+├── index.html
+├── main.jsx
+└── App.jsx
+{
+  "name": "matts-fitness-hub",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "vite": "^4.0.0"
+  }
+}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Matts Fitness Hub</title>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="module" src="/main.jsx"></script>
+</body>
+</html>
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+import { useState } from "react";
+
+export default function App() {
+
+  const [page, setPage] = useState("home");
+
+  return (
+    <div style={{fontFamily:"Arial", padding:"20px"}}>
+
+      <h1>Matts Fitness Hub</h1>
+      <p>Personal Training | Strength | Fat Loss</p>
+
+      <div style={{marginBottom:"20px"}}>
+        <button onClick={()=>setPage("home")}>Home</button>
+        <button onClick={()=>setPage("booking")}>Book</button>
+        <button onClick={()=>setPage("enquiry")}>Enquiry</button>
+        <button onClick={()=>setPage("blog")}>Blog</button>
+      </div>
+
+      {page==="home" && (
+        <div>
+          <h2>Welcome</h2>
+          <p>Train with Matt to lose fat, build muscle and improve performance.</p>
+
+          <h3>Packages</h3>
+          <p>4 Sessions – R1800</p>
+          <p>12 Sessions – R4800</p>
+          <p>Online Coaching – R1500/month</p>
+        </div>
+      )}
+
+      {page==="booking" && (
+        <div>
+          <h2>Book a Session</h2>
+
+          <input placeholder="Name"/><br/><br/>
+          <input placeholder="Email"/><br/><br/>
+          <input type="date"/><br/><br/>
+          <input type="time"/><br/><br/>
+
+          <button>Submit Booking</button>
+        </div>
+      )}
+
+      {page==="enquiry" && (
+        <div>
+          <h2>Enquiry</h2>
+
+          <input placeholder="Name"/><br/><br/>
+          <input placeholder="Email"/><br/><br/>
+          <input placeholder="Fitness Goal"/><br/><br/>
+
+          <textarea placeholder="Message"></textarea><br/><br/>
+
+          <button>Send</button>
+        </div>
+      )}
+
+      {page==="blog" && (
+        <div>
+          <h2>Fitness Blog</h2>
+
+          <h3>3 Fat Loss Mistakes</h3>
+          <p>Most people underestimate calories and overestimate activity.</p>
+
+          <h3>Muscle Growth Science</h3>
+          <p>Hypertrophy requires progressive overload and sufficient protein.</p>
+        </div>
+      )}
+
+    </div>
+  );
+}import { useState } from "react";
+
+export default function App() {
+
+  const [page, setPage] = useState("home");
+
+  return (
+    <div style={{fontFamily:"Arial", padding:"20px"}}>
+
+      <h1>Matts Fitness Hub</h1>
+      <p>Personal Training | Strength | Fat Loss</p>
+
+      <div style={{marginBottom:"20px"}}>
+        <button onClick={()=>setPage("home")}>Home</button>
+        <button onClick={()=>setPage("booking")}>Book</button>
+        <button onClick={()=>setPage("enquiry")}>Enquiry</button>
+        <button onClick={()=>setPage("blog")}>Blog</button>
+      </div>
+
+      {page==="home" && (
+        <div>
+          <h2>Welcome</h2>
+          <p>Train with Matt to lose fat, build muscle and improve performance.</p>
+
+          <h3>Packages</h3>
+          <p>4 Sessions – R1800</p>
+          <p>12 Sessions – R4800</p>
+          <p>Online Coaching – R1500/month</p>
+        </div>
+      )}
+
+      {page==="booking" && (
+        <div>
+          <h2>Book a Session</h2>
+
+          <input placeholder="Name"/><br/><br/>
+          <input placeholder="Email"/><br/><br/>
+          <input type="date"/><br/><br/>
+          <input type="time"/><br/><br/>
+
+          <button>Submit Booking</button>
+        </div>
+      )}
+
+      {page==="enquiry" && (
+        <div>
+          <h2>Enquiry</h2>
+
+          <input placeholder="Name"/><br/><br/>
+          <input placeholder="Email"/><br/><br/>
+          <input placeholder="Fitness Goal"/><br/><br/>
+
+          <textarea placeholder="Message"></textarea><br/><br/>
+
+          <button>Send</button>
+        </div>
+      )}
+
+      {page==="blog" && (
+        <div>
+          <h2>Fitness Blog</h2>
+
+          <h3>3 Fat Loss Mistakes</h3>
+          <p>Most people underestimate calories and overestimate activity.</p>
+
+          <h3>Muscle Growth Science</h3>
+          <p>Hypertrophy requires progressive overload and sufficient protein.</p>
+        </div>
+      )}
+
+    </div>
+  );
+}
